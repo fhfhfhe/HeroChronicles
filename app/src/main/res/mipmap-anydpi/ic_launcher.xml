@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- фон для Android 5–7 -->
+    <path
+        android:fillColor="#1A120B"
+        android:pathData="M18,2 L90,2 A16,16 0 0 1 106,18 L106,90 A16,16 0 0 1 90,106 L18,106 A16,16 0 0 1 2,90 L2,18 A16,16 0 0 1 18,2 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#8A6D1B"
+        android:strokeWidth="2"
+        android:pathData="M19,5 L89,5 A14,14 0 0 1 103,19 L103,89 A14,14 0 0 1 89,103 L19,103 A14,14 0 0 1 5,89 L5,19 A14,14 0 0 1 19,5 Z" />
+
+    <path
+        android:fillColor="#221709"
+        android:pathData="M54,10 A44,44 0 1 1 53.99,10 Z" />
+    <path
+        android:fillColor="#C9A227"
+        android:pathData="M54,22 L76,30 L76,52 C76,67 66.5,77.5 54,83 C41.5,77.5 32,67 32,52 L32,30 Z" />
+    <path
+        android:fillColor="#241A12"
+        android:pathData="M54,26.5 L72.5,33.2 L72.5,52 C72.5,64.8 64.4,74 54,79 C43.6,74 35.5,64.8 35.5,52 L35.5,33.2 Z" />
+    <path
+        android:fillColor="#F1E4C2"
+        android:pathData="M54,32 L55.6,35.9 L59.5,37.5 L55.6,39.1 L54,43 L52.4,39.1 L48.5,37.5 L52.4,35.9 Z" />
+    <path
+        android:fillColor="#E9C968"
+        android:pathData="M54,46 C61.5,50 63.5,59.5 54,69 C44.5,59.5 46.5,50 54,46 Z" />
+    <path
+        android:fillColor="#241A12"
+        android:pathData="M53.2,50 L54.8,50 L54.8,63.5 L53.2,63.5 Z" />
+
+</vector>
