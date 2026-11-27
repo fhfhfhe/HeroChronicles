@@ -6,8 +6,14 @@
 <title>Хроники Героя</title>
 <style>
 *{box-sizing:border-box}
+html{color-scheme:dark}
 body{margin:0;background:#171009;color:#F1E4C2;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:14px;overflow-x:hidden}
 h1,h2,h3,.g{font-family:Georgia,serif}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#171009;border-left:1px solid #3A2A16}
+::-webkit-scrollbar-thumb{background:#8A6D1B;border:2px solid #171009;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#C9A227}
+::-webkit-scrollbar-corner{background:#171009}
 #side{float:left;width:212px;background:#2A1E12;padding:14px 12px 20px;border-right:2px solid #8A6D1B;min-height:780px}
 #logo{color:#E9C968;font-family:Georgia,serif;font-size:19px;font-weight:bold;text-align:center;margin:6px 0 16px;line-height:1.25}
 #logo small{display:block;color:#9C8A5A;font-size:11px;font-style:italic;font-weight:normal;margin-top:4px}
@@ -19,16 +25,17 @@ h1,h2,h3,.g{font-family:Georgia,serif}
 .h2{color:#E9C968;font-family:Georgia,serif;font-size:21px;margin:2px 0 4px}
 .season{color:#9C8A5A;font-style:italic;font-size:12px;margin-bottom:12px}
 .sect{color:#E9C968;font-family:Georgia,serif;font-size:15px;font-weight:bold;background:#2A1E12;border-left:4px solid #C9A227;padding:7px 12px;margin:20px 0 10px}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0}
+.tblwrap{overflow:auto;-webkit-overflow-scrolling:touch;margin:4px 0}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
 .tbl th{background:#2A1E12;color:#D7B65C;padding:7px 8px;text-align:left;border-bottom:2px solid #8A6D1B;font-family:Georgia,serif;font-size:12px}
 .tbl td{padding:6px 8px;border-bottom:1px solid #3A2A16}
 .tbl tr:hover{background:#241A12}
 .tbl tr.sel{background:#4A3416}
-.tbl tr.weeksep td{background:#3A2A16;color:#E9C968;font-family:Georgia,serif;font-weight:bold;padding:5px 10px;border-top:1px solid #8A6D1B;border-bottom:1px solid #8A6D1B}
-.tbl tr.weeksep:hover{background:#3A2A16}
-.tbl tr.daysep td{background:#241A12;color:#D7B65C;font-family:Georgia,serif;font-size:12px;padding:4px 10px;border-bottom:1px solid #8A6D1B}
-.tbl tr.daysep:hover{background:#241A12}
+.tbl tr.weeksep td{background:#3A2A16;color:#E9C968;font-family:Georgia,serif;font-weight:bold;padding:6px 10px;border-top:1px solid #8A6D1B;border-bottom:1px solid #8A6D1B;cursor:pointer}
+.tbl tr.weeksep:hover td{background:#4A3416}
+.tbl tr.daysep td{background:#241A12;color:#D7B65C;font-family:Georgia,serif;font-size:12px;padding:5px 10px;border-bottom:1px solid #8A6D1B;cursor:pointer}
+.tbl tr.daysep:hover td{background:#2E2114}
+.foldarr{display:inline-block;width:14px;color:#C9A227}
 .st-done{color:#9CCB7B;font-weight:bold}
 .st-fail{color:#E08A7A;font-weight:bold}
 .st-plan{color:#E5C97E}
@@ -40,13 +47,29 @@ h1,h2,h3,.g{font-family:Georgia,serif}
 .btn.pr{background:#C9A227;color:#171009;border-color:#E9C968;font-weight:bold}
 .btn.pr:hover{background:#E9C968}
 .btn.dg{background:#4A1A14;color:#F5D0C0;border-color:#7A2A2A}
+.btn.mini{padding:4px 8px;font-size:11px}
 input,select,textarea{background:#241A12;color:#F1E4C2;border:1px solid #8A6D1B;padding:5px 8px;font-size:13px;font-family:Calibri,sans-serif}
+input[type="date"]{color-scheme:dark}
 textarea{resize:vertical}
+.pickrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pickrow input[type="date"]{flex:1;min-width:125px}
+.plab{color:#9C8A5A;font-size:12px}
 .bar{background:#2A1E12;border:1px solid #8A6D1B;height:20px;position:relative;margin:6px 0}
-.barfill{background:#C9A227;height:20px}
+.barfill{background:linear-gradient(90deg,#8A6D1B,#C9A227,#E9C968);height:20px}
 .bartxt{position:absolute;left:0;top:0;width:100%;text-align:center;font-size:11px;line-height:20px;color:#F1E4C2;font-family:Consolas,monospace}
 .minibar{display:inline-block;width:200px;height:10px;background:#2A1E12;border:1px solid #8A6D1B;vertical-align:middle}
 .minifill{background:#C9A227;height:10px}
+.dayprog{background:#2A1E12;border:1px solid #8A6D1B;padding:10px 12px;margin:8px 0}
+.dp-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.dp-title{font-family:Georgia,serif;color:#E9C968;font-weight:bold;font-size:14px}
+.dp-num{font-family:Georgia,serif;font-size:19px;color:#F1E4C2;font-weight:bold}
+.dp-pct{color:#C9A227;font-size:13px}
+.dp-bar{display:flex;height:14px;background:#171009;border:1px solid #8A6D1B;margin:7px 0 5px;overflow:hidden}
+.dp-done{background:linear-gradient(90deg,#5E8F40,#9CCB7B);height:100%;transition:width .4s}
+.dp-fail{background:linear-gradient(90deg,#8A2118,#E08A7A);height:100%;transition:width .4s}
+.dayprog.done .dp-bar{box-shadow:0 0 12px rgba(201,162,39,.6);border-color:#C9A227}
+.dayprog.done .dp-title{color:#9CCB7B}
+.dp-legend{color:#9C8A5A;font-size:12px}
 .card{display:inline-block;width:205px;vertical-align:top;background:#2A1E12;border:1px solid #8A6D1B;padding:10px 12px;margin:4px 6px 4px 0}
 .card .lbl{color:#9C8A5A;font-size:11px;margin-bottom:3px}
 .card .val{color:#E9C968;font-family:Georgia,serif;font-weight:bold;font-size:20px}
@@ -61,16 +84,14 @@ textarea{resize:vertical}
 .statline .v{color:#E9C968;font-family:Georgia,serif;font-size:19px;font-weight:bold}
 .herorow{margin:8px 0}
 .herorow label{color:#D7B65C;margin-right:6px}
-#modalBg{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:#000;opacity:.75;filter:alpha(opacity=75);z-index:50;align-items:center;justify-content:center;padding:12px}
+#modalBg{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.78);z-index:50;align-items:center;justify-content:center;padding:12px}
 #modalBg.show{display:flex}
-#modal{background:#171009;border:2px solid #C9A227;padding:18px 22px;width:min(440px,94vw);max-height:90vh;overflow-y:auto;margin:0}
+#modal{background:#171009;border:2px solid #C9A227;padding:18px 22px;width:min(470px,94vw);max-height:90vh;overflow-y:auto;margin:0}
 .fld{margin:10px 0}
 .fld label{display:block;color:#D7B65C;font-size:12px;margin-bottom:3px}
-.fld input,.fld select{width:100%}
-.fld textarea{width:100%}
+.fld input,.fld select,.fld textarea{width:100%}
 .acts{text-align:right;margin-top:14px}
-#toast{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(460px,92vw);background:#2A1E12;border:2px solid #C9A227;color:#E9C968;font-family:Georgia,serif;font-size:15px;font-weight:bold;text-align:center;padding:12px 16px;z-index:200}
-
+#toast{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(480px,92vw);background:#2A1E12;border:2px solid #C9A227;color:#E9C968;font-family:Georgia,serif;font-size:14px;font-weight:bold;text-align:center;padding:12px 16px;z-index:200}
 @media (max-width:820px){
   body{font-size:13px}
   #side{float:none;width:auto;min-height:0;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;border-right:none;border-bottom:2px solid #8A6D1B}
@@ -89,7 +110,6 @@ textarea{resize:vertical}
   .prow .bl{display:inline-block;width:40%;font-size:10px;letter-spacing:-2px;white-space:nowrap;overflow:hidden;vertical-align:middle}
   .herorow label{display:block!important;width:auto!important;margin:0 0 2px 0}
   .herorow input{width:100%!important}
-  #heroName,#heroClass{width:100%!important}
   .minibar{width:120px}
 }
 </style>
@@ -136,7 +156,7 @@ textarea{resize:vertical}
 
   <div id="tab-tasks" style="display:none">
     <div class="h2">⚔ ЖУРНАЛ ЗАДАЧ</div>
-    <div class="hint">Клик — выделить, Ctrl+клик — несколько, двойной клик — комментарий. 🔥 — серия дней подряд, ⚠ — просроченная задача. Записи разбиты по неделям и дням.</div>
+    <div class="hint">Клик по заголовку дня или недели — свернуть/развернуть. Клик по строке — выделить, двойной — комментарий. 🔥 — серия, ⚠ — просрочка.</div>
     <div class="toolbar">
       <button class="btn pr" onclick="openAddTask()">➕ Добавить задачу</button>
       <button class="btn" onclick="setStatus('task','done')">✅ Выполнено</button>
@@ -144,10 +164,19 @@ textarea{resize:vertical}
       <button class="btn" onclick="repeatEntry('task')">🔁 Повторить</button>
       <button class="btn" onclick="editComment('task')">✏ Комментарий</button>
       <button class="btn dg" onclick="delEntries('task')">🗑 Удалить</button>
-      <span style="margin-left:16px;color:#D7B65C">Фильтр:</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn mini" onclick="foldBulk('task','past')">⊟ Свернуть прошедшие</button>
+      <button class="btn mini" onclick="foldBulk('task','future')">⊟ Свернуть будущие</button>
+      <button class="btn mini" onclick="foldBulk('task','open')">⊞ Развернуть всё</button>
+      <button class="btn mini" id="taskSortBtn" onclick="toggleSort('task')">↓ Новые</button>
+      <span style="margin-left:10px;color:#D7B65C">Дата:</span>
       <input id="taskFilterInp" style="width:100px" placeholder="дд.мм.гггг">
-      <button class="btn" onclick="applyTaskFilter()">OK</button>
-      <button class="btn" onclick="taskFilter=null;$('taskFilterInp').value='';renderTasks()">Все</button>
+      <button class="btn mini" onclick="applyTaskFilter()">OK</button>
+      <button class="btn mini" onclick="filterToday('task')">Сегодня</button>
+      <button class="btn mini" onclick="taskFilter=null;$('taskFilterInp').value='';renderTasks()">Все</button>
+      <span style="margin-left:10px;color:#D7B65C">Поиск:</span>
+      <input id="taskSearchInp" style="width:140px" placeholder="название, заметка…" oninput="TASK_Q=this.value;renderTasks()">
     </div>
     <div class="tblwrap" style="max-height:60vh;border:1px solid #8A6D1B">
       <table class="tbl">
@@ -159,7 +188,7 @@ textarea{resize:vertical}
 
   <div id="tab-chores" style="display:none">
     <div class="h2">📋 ЖУРНАЛ ДЕЛ</div>
-    <div class="hint">Дела — всё, что не задачи: быт, встречи, поездки. Двойной клик — комментарий. ⚠ — просроченное дело. Записи разбиты по неделям и дням.</div>
+    <div class="hint">Клик по заголовку дня или недели — свернуть/развернуть. Двойной клик по строке — комментарий. ⚠ — просроченное дело.</div>
     <div class="toolbar">
       <button class="btn pr" onclick="openAddChore()">➕ Добавить дело</button>
       <button class="btn" onclick="setStatus('chore','done')">✅ Выполнено</button>
@@ -167,10 +196,19 @@ textarea{resize:vertical}
       <button class="btn" onclick="repeatEntry('chore')">🔁 Повторить</button>
       <button class="btn" onclick="editComment('chore')">✏ Комментарий</button>
       <button class="btn dg" onclick="delEntries('chore')">🗑 Удалить</button>
-      <span style="margin-left:16px;color:#D7B65C">Фильтр:</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn mini" onclick="foldBulk('chore','past')">⊟ Свернуть прошедшие</button>
+      <button class="btn mini" onclick="foldBulk('chore','future')">⊟ Свернуть будущие</button>
+      <button class="btn mini" onclick="foldBulk('chore','open')">⊞ Развернуть всё</button>
+      <button class="btn mini" id="choreSortBtn" onclick="toggleSort('chore')">↓ Новые</button>
+      <span style="margin-left:10px;color:#D7B65C">Дата:</span>
       <input id="choreFilterInp" style="width:100px" placeholder="дд.мм.гггг">
-      <button class="btn" onclick="applyChoreFilter()">OK</button>
-      <button class="btn" onclick="choreFilter=null;$('choreFilterInp').value='';renderChores()">Все</button>
+      <button class="btn mini" onclick="applyChoreFilter()">OK</button>
+      <button class="btn mini" onclick="filterToday('chore')">Сегодня</button>
+      <button class="btn mini" onclick="choreFilter=null;$('choreFilterInp').value='';renderChores()">Все</button>
+      <span style="margin-left:10px;color:#D7B65C">Поиск:</span>
+      <input id="choreSearchInp" style="width:140px" placeholder="название, заметка…" oninput="CHORE_Q=this.value;renderChores()">
     </div>
     <div class="tblwrap" style="max-height:60vh;border:1px solid #8A6D1B">
       <table class="tbl">
@@ -206,7 +244,7 @@ textarea{resize:vertical}
       <button class="btn dg" onclick="delRef()">🗑 Удалить</button>
       <span class="hint" style="margin-left:10px">двойной клик по строке — изменить</span>
     </div>
-    <div class="tblwrap" style="border:1px solid #8A6D1B;max-height:40vh;overflow-y:auto">
+    <div class="tblwrap" style="border:1px solid #8A6D1B;max-height:40vh">
       <table class="tbl">
         <thead><tr><th>Название</th><th>Параметр</th><th>Очки успеха</th><th>Штраф провала</th><th style="width:90px">🔥 Серия</th></tr></thead>
         <tbody id="refBody"></tbody>
@@ -224,7 +262,7 @@ textarea{resize:vertical}
 
   <div id="tab-save" style="display:none">
     <div class="h2">💾 Данные</div>
-    <p class="hint">Все данные автоматически сохраняются внутри приложения (localStorage). Чтобы перенести игру на другое устройство — сделайте резервную копию и перенесите её.</p>
+    <p class="hint">Все данные автоматически сохраняются внутри приложения. Чтобы перенести игру на другое устройство — сделайте резервную копию и перенесите её.</p>
     <div class="toolbar">
       <button class="btn pr" onclick="makeBackup()">📤 Резервная копия (скопировать)</button>
       <button class="btn" onclick="loadBackup()">📥 Восстановить из копии</button>
@@ -239,9 +277,12 @@ textarea{resize:vertical}
 
 <script>
 // ================= ДАННЫЕ =================
-var DATA=null,activeTab='hero',taskFilter=null,choreFilter=null,EDIT_ID=0,DATA_FILE='localStorage: hero_data',WARNED=false;
+var DATA=null,activeTab='hero',taskFilter=null,choreFilter=null,EDIT_ID=0,WARNED=false;
 var EDIT_COMMENT_ID=0,EDIT_COMMENT_KIND='task';
-var LAST_LEVELS=null,_toastTimer=null;
+var LAST_LEVELS=null,_toastTimer=null,UNDO=null;
+var TASK_Q='',CHORE_Q='';
+var SORTDESC={task:true,chore:true};
+var FOLD={task:{},chore:{}};
 var TABS=['hero','tasks','chores','stats','ref','save'];
 
 var PARAMS=[
@@ -258,6 +299,7 @@ var RANKS=[[1,'Новичок'],[2,'Послушник'],[3,'Искатель'],
 var STATUS_RU={plan:'Запланировано',done:'Выполнено',fail:'Провалено'};
 var MNAMES=['','Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 var DAYSN=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+var SETTINGS_DEFAULTS={disc_bonus:2,disc_penalty:1,chore_points:5,chore_penalty:2,xp_per_level:100,hero_level_xp:200};
 
 function $(id){return document.getElementById(id);}
 function trim(s){return String(s).replace(/^\s+|\s+$/g,'');}
@@ -265,7 +307,17 @@ function rep(ch,n){var s='',i;for(i=0;i<n;i++)s+=ch;return s;}
 function pad2(n){return (n<10?'0':'')+n;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-// ===== сохранение в localStorage =====
+function fixSettings(){
+  if(!DATA.settings)DATA.settings={};
+  for(var k in SETTINGS_DEFAULTS){
+    if(!SETTINGS_DEFAULTS.hasOwnProperty(k))continue;
+    var v=parseInt(DATA.settings[k],10);
+    if(isNaN(v)||v<0)v=SETTINGS_DEFAULTS[k];
+    if((k==='xp_per_level'||k==='hero_level_xp')&&v<=0)v=SETTINGS_DEFAULTS[k];
+    DATA.settings[k]=v;
+  }
+}
+
 function saveData(){
   try{ localStorage.setItem('hero_data', JSON.stringify(DATA)); }
   catch(e){ if(!WARNED){WARNED=true; alert('Не удалось сохранить данные: '+e.message);} }
@@ -273,6 +325,13 @@ function saveData(){
 function loadData(){
   try{ var raw=localStorage.getItem('hero_data'); if(raw) return JSON.parse(raw); }catch(e){}
   return null;
+}
+function loadFold(){
+  try{var a=localStorage.getItem('hero_fold_task');if(a)FOLD.task=JSON.parse(a);}catch(e){}
+  try{var b=localStorage.getItem('hero_fold_chore');if(b)FOLD.chore=JSON.parse(b);}catch(e){}
+}
+function saveFold(kind){
+  try{localStorage.setItem('hero_fold_'+kind,JSON.stringify(FOLD[kind]));}catch(e){}
 }
 
 function defaultData(){
@@ -328,6 +387,7 @@ function parseRuDate(s){
 }
 function fmtISO(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
 function fmtRU(iso){var p=iso.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function isoToRu(iso){return fmtRU(iso);}
 function isoToDate(iso){var p=iso.split('-');return new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10));}
 function defaultDateStr(){var t=new Date();return pad2(t.getDate())+'.'+pad2(t.getMonth()+1)+'.'+t.getFullYear();}
 function fmtDateDW(iso){var d=isoToDate(iso);return DAYSN[d.getDay()]+' '+fmtRU(iso);}
@@ -343,8 +403,7 @@ function parseDatesMulti(raw){
     if(!tok)continue;
     if(tok.indexOf('-')>=0){
       var rr=tok.split('-');
-      var a=trim(rr[0]),b=trim(rr[1]);
-      var d1=parseRuDate(a),d2=parseRuDate(b);
+      var d1=parseRuDate(trim(rr[0])),d2=parseRuDate(trim(rr[1]));
       if(!d1||!d2){bad.push(tok);continue;}
       if(d2<d1){var tmp=d1;d1=d2;d2=tmp;}
       var cur=new Date(d1.getFullYear(),d1.getMonth(),d1.getDate());
@@ -365,6 +424,43 @@ function parseDatesMulti(raw){
   return {dates:result,bad:bad};
 }
 
+// ---- календарный выбор дат в модалке ----
+function pickerHTML(){
+  var t=fmtISO(todayMidnight());
+  return '<div class="fld"><label>Быстрый выбор:</label><div class="pickrow">'
+   +'<button class="btn mini" onclick="quickDates(\'today\')">Сегодня</button>'
+   +'<button class="btn mini" onclick="quickDates(\'tomorrow\')">Завтра</button>'
+   +'<button class="btn mini" onclick="quickDates(\'week\')">7 дней</button>'
+   +'<button class="btn mini" onclick="quickDates(\'month\')">30 дней</button></div></div>'
+   +'<div class="fld"><label>Или выберите в календаре (поле «По» — необязательно):</label><div class="pickrow">'
+   +'<span class="plab">С</span><input type="date" id="m_from" value="'+t+'">'
+   +'<span class="plab">По</span><input type="date" id="m_to">'
+   +'<button class="btn mini pr" onclick="appendPicked()">➕ В список</button></div></div>'
+   +'<div class="fld"><label>Список дат (можно править вручную; запятая или диапазон через дефис):</label>'
+   +'<textarea id="m_dates" rows="2">'+defaultDateStr()+'</textarea></div>';
+}
+function quickDates(mode){
+  var t=todayMidnight(),a,b;
+  if(mode==='today'){a=t;b=t;}
+  else if(mode==='tomorrow'){a=new Date(t);a.setDate(a.getDate()+1);b=a;}
+  else if(mode==='week'){a=t;b=new Date(t);b.setDate(b.getDate()+6);}
+  else{a=t;b=new Date(t);b.setDate(b.getDate()+29);}
+  var ai=fmtISO(a),bi=fmtISO(b);
+  var s=fmtRU(ai);if(bi!==ai)s+='-'+fmtRU(bi);
+  $('m_dates').value=s;
+  var f=$('m_from'),to=$('m_to');
+  if(f)f.value=ai;
+  if(to)to.value=(bi!==ai)?bi:'';
+}
+function appendPicked(){
+  var f=$('m_from').value,t=$('m_to').value;
+  if(!f){alert('Выберите дату «С» в календаре.');return;}
+  if(t&&t<f){var tmp=f;f=t;t=tmp;}
+  var s=isoToRu(f)+((t&&t!==f)?('-'+isoToRu(t)):'');
+  var ta=$('m_dates'),cur=trim(ta.value);
+  ta.value=cur?(cur.replace(/,\s*$/,'')+', '+s):s;
+}
+
 // ================= ВЫЧИСЛЕНИЯ =================
 function compute(d1,d2){
   var pts={},i;
@@ -374,14 +470,14 @@ function compute(d1,d2){
   for(i=0;i<es.length;i++){
     var e=es[i],d=isoToDate(e.date);
     if(d1&&(d<d1||d>d2))continue;
-    if(e.kind=='task'){
+    if(e.kind==='task'){
       cnt[e.status]++;
-      if(e.status=='done'){pts[e.param]=(pts[e.param]||0)+e.xp;pts['Дисциплина']+=S.disc_bonus;xpT+=e.xp;}
-      else if(e.status=='fail'){pts[e.param]-=e.pen;pts['Дисциплина']-=S.disc_penalty;xpT-=e.pen;}
+      if(e.status==='done'){pts[e.param]=(pts[e.param]||0)+e.xp;pts['Дисциплина']+=S.disc_bonus;xpT+=e.xp;}
+      else if(e.status==='fail'){pts[e.param]-=e.pen;pts['Дисциплина']-=S.disc_penalty;xpT-=e.pen;}
     }else{
       cnt['ch_'+e.status]++;
-      if(e.status=='done'){var p=e.points||S.chore_points;pts['Дисциплина']+=p;xpC+=p;}
-      else if(e.status=='fail'){pts['Дисциплина']-=S.chore_penalty;xpC-=S.chore_penalty;}
+      if(e.status==='done'){var p=e.points||S.chore_points;pts['Дисциплина']+=p;xpC+=p;}
+      else if(e.status==='fail'){pts['Дисциплина']-=S.chore_penalty;xpC-=S.chore_penalty;}
     }
   }
   var total=0;
@@ -395,7 +491,7 @@ function computeStreaks(){
   var sets={},i;
   for(i=0;i<DATA.entries.length;i++){
     var e=DATA.entries[i];
-    if(e.kind!='task'||e.status!='done')continue;
+    if(e.kind!=='task'||e.status!=='done')continue;
     if(!sets[e.name])sets[e.name]={};
     sets[e.name][e.date]=1;
   }
@@ -429,28 +525,28 @@ function checkLevelUps(){
   }
   LAST_LEVELS=now;
 }
-function showToast(msg){
+function showToast(msg,ms){
   var t=$('toast');t.innerHTML=msg;t.style.display='block';
   if(_toastTimer)clearTimeout(_toastTimer);
-  _toastTimer=setTimeout(function(){t.style.display='none';},3500);
+  _toastTimer=setTimeout(function(){t.style.display='none';},ms||3500);
 }
+function hideToast(){if(_toastTimer)clearTimeout(_toastTimer);$('toast').style.display='none';}
 
-// ================= ВКЛАДКИ (с запоминанием) =================
+// ================= ВКЛАДКИ =================
 function showTab(name){
   var i,t;
   for(i=0;i<TABS.length;i++){
     t=TABS[i];
-    $('tab-'+t).style.display=(t==name)?'':'none';
-    $('bt-'+t).className='tbtn'+(t==name?' on':'');
+    $('tab-'+t).style.display=(t===name)?'':'none';
+    $('bt-'+t).className='tbtn'+(t===name?' on':'');
   }
   activeTab=name;
-  try{ localStorage.setItem('hero_tab',name); }catch(e){}
-  if(name=='hero')renderHero();
-  else if(name=='tasks')renderTasks();
-  else if(name=='chores')renderChores();
-  else if(name=='stats')renderStatsOptions();
-  else if(name=='ref')renderRef();
-  else if(name=='save'){}
+  try{localStorage.setItem('hero_tab',name);}catch(e){}
+  if(name==='hero')renderHero();
+  else if(name==='tasks')renderTasks();
+  else if(name==='chores')renderChores();
+  else if(name==='stats')renderStatsOptions();
+  else if(name==='ref')renderRef();
 }
 
 // ================= ПЕРСОНАЖ =================
@@ -482,41 +578,51 @@ function renderHero(){
   $('paramsBody').innerHTML=html;
 }
 
-// ================= ПОДВИГИ НА СЕГОДНЯ =================
+// ================= ПОДВИГИ НА СЕГОДНЯ + ПРОГРЕСС ДНЯ =================
 function renderToday(){
   var todayISO=fmtISO(todayMidnight());
-  var items=[],i,e;
+  var items=[],i,e,total=0,done=0,fail=0,plan=0;
   for(i=0;i<DATA.entries.length;i++){
     e=DATA.entries[i];
-    if(e.date==todayISO&&e.status=='plan')items.push(e);
+    if(e.date!==todayISO)continue;
+    total++;
+    if(e.status==='done')done++;
+    else if(e.status==='fail')fail++;
+    else{plan++;items.push(e);}
   }
-  items.sort(function(a,b){return (a.kind=='task'?0:1)-(b.kind=='task'?0:1);});
-  var doneC=0,failC=0;
-  for(i=0;i<DATA.entries.length;i++){
-    e=DATA.entries[i];
-    if(e.date==todayISO){if(e.status=='done')doneC++;else if(e.status=='fail')failC++;}
-  }
-  var streaks=computeStreaks();
+  items.sort(function(a,b){return (a.kind==='task'?0:1)-(b.kind==='task'?0:1);});
+  var pct=total?Math.round(done/total*100):0;
+  var doneW=total?(done/total*100):0;
+  var failW=total?(fail/total*100):0;
+  var closed=(total>0&&done===total);
+
   var h='<div class="sect">◆ ПОДВИГИ НА СЕГОДНЯ · '+fmtDateDW(todayISO)+' ◆</div>';
+  h+='<div class="dayprog'+(closed?' done':'')+'">'
+    +'<div class="dp-top"><span class="dp-title">'+(closed?'⚜ День закрыт!':'Прогресс дня')+'</span>'
+    +'<span class="dp-num">'+done+' / '+total+' <span class="dp-pct">('+pct+'%)</span></span></div>'
+    +'<div class="dp-bar"><div class="dp-done" style="width:'+doneW+'%"></div><div class="dp-fail" style="width:'+failW+'%"></div></div>'
+    +'<div class="dp-legend">'+(total?('✅ выполнено '+done+' · ❌ провалено '+fail+' · ⏳ в плане '+plan):'На сегодня ничего не запланировано')+'</div>'
+    +'</div>';
+
   if(!items.length){
-    h+='<div class="hint" style="padding:6px 0">На сегодня подвигов не запланировано. '
+    h+='<div class="hint" style="padding:6px 0">'+(total?'Все подвиги на сегодня отмечены. ':'')
       +'<button class="btn" onclick="showTab(\'tasks\');openAddTask()">➕ Запланировать задачу</button> '
       +'<button class="btn" onclick="showTab(\'chores\');openAddChore()">➕ Добавить дело</button></div>';
   }else{
+    var streaks=computeStreaks();
     h+='<div class="tblwrap"><table class="tbl"><thead><tr><th style="width:30px"></th><th>Подвиг</th><th>Что качает</th><th style="width:60px">Очки</th><th style="width:120px">Действия</th></tr></thead><tbody>';
     for(i=0;i<items.length;i++){
       e=items[i];
-      var ic=e.kind=='task'?'⚔':'📋';
-      var what=e.kind=='task'?e.param:'Дисциплина';
-      var pts=e.kind=='task'?e.xp:(e.points||DATA.settings.chore_points);
-      var st=(e.kind=='task'&&streaks[e.name])?' <span class="streak">🔥'+streaks[e.name]+'</span>':'';
+      var ic=e.kind==='task'?'⚔':'📋';
+      var what=e.kind==='task'?e.param:'Дисциплина';
+      var pts=e.kind==='task'?e.xp:(e.points||DATA.settings.chore_points);
+      var st=(e.kind==='task'&&streaks[e.name])?' <span class="streak">🔥'+streaks[e.name]+'</span>':'';
       h+='<tr><td style="text-align:center">'+ic+'</td><td>'+esc(e.name)+st+'</td><td>'+what+'</td><td>'+pts+'</td>'
         +'<td><button class="btn" onclick="quickMark('+e.id+',\'done\')">✅</button> '
         +'<button class="btn dg" onclick="quickMark('+e.id+',\'fail\')">❌</button></td></tr>';
     }
     h+='</tbody></table></div>';
   }
-  h+='<div class="hint">Уже сегодня: выполнено — '+doneC+', провалено — '+failC+'.</div>';
   $('todayBox').innerHTML=h;
 }
 
@@ -539,402 +645,10 @@ function renderWeek(){
     +'<td class="gd" style="font-weight:bold;font-size:15px">'+(c.xpT+c.xpC)+'</td>'
     +'<td style="font-weight:bold;font-size:15px">'+(best>0?'🔥 '+best:'—')+'</td>'
     +'</tr></tbody></table></div>';
-  if(best>0&&bestName)h+='<div class="hint">Лучшая серия: «'+bestName+'» — '+best+' дн. подряд.</div>';
+  if(best>0&&bestName)h+='<div class="hint">Лучшая серия: «'+esc(bestName)+'» — '+best+' дн. подряд.</div>';
   h+='<div style="margin-top:4px">';
   for(var i=0;i<PARAMS.length;i++){
     var p=PARAMS[i],pts=c.pts[p.name];
     var blocks=Math.min(30,Math.round(pts/5));
     h+='<div class="prow"><span class="nm">'+p.ic+' '+p.name+'</span><span class="pt">'+pts+'</span>'
-      +'<span class="bl">'+rep('█',blocks)+rep('░',Math.max(0,30-blocks))+'</span></div>';
-  }
-  h+='</div>';
-  h+='<div class="hint">Полный отчёт — в «Статистике».</div>';
-  $('weekBox').innerHTML=h;
-}
-
-function quickMark(id,st){
-  var e=findEntry(id);if(!e)return;
-  e.status=st;saveData();renderHero();checkLevelUps();
-}
-
-// ================= ВЫДЕЛЕНИЕ =================
-function rowClick(el,e){
-  e=e||window.event;
-  var multi=e&&(e.ctrlKey||e.shiftKey);
-  var tb=el.parentNode,rows=tb.rows,i;
-  if(!multi){for(i=0;i<rows.length;i++){if(rows[i].className.indexOf('sel')>=0)rows[i].className='';}}
-  el.className=(multi&&el.className.indexOf('sel')>=0)?'':'sel';
-}
-function getSelected(tbId){
-  var rows=$(tbId).rows,ids=[],i;
-  for(i=0;i<rows.length;i++){if(rows[i].className=='sel')ids.push(parseInt(rows[i].getAttribute('eid'),10));}
-  return ids;
-}
-function findEntry(id){var es=DATA.entries,i;for(i=0;i<es.length;i++){if(es[i].id==id)return es[i];}return null;}
-
-// ================= ЖУРНАЛ ЗАДАЧ =================
-function renderTasks(){
-  var es=[],i;
-  for(i=0;i<DATA.entries.length;i++){if(DATA.entries[i].kind=='task')es.push(DATA.entries[i]);}
-  es.sort(function(a,b){return a.date<b.date?1:-1;});
-  var streaks=computeStreaks(),tm=todayMidnight(),dayStat={};
-  for(i=0;i<es.length;i++){
-    if(taskFilter&&es[i].date!=taskFilter)continue;
-    var dd=es[i].date;if(!dayStat[dd])dayStat[dd]={done:0,fail:0,plan:0};dayStat[dd][es[i].status]++;
-  }
-  var html='',lastWeek='',lastDate='';
-  for(i=0;i<es.length;i++){
-    var e=es[i];
-    if(taskFilter&&e.date!=taskFilter)continue;
-    var d=isoToDate(e.date),wk=fmtISO(weekStart(d));
-    if(wk!=lastWeek){
-      lastWeek=wk;
-      var ws=weekStart(d),we=new Date(ws);we.setDate(ws.getDate()+6);
-      html+='<tr class="weeksep"><td colspan="6">Неделя: '+fmtDateDW(fmtISO(ws))+' — '+fmtDateDW(fmtISO(we))+'</td></tr>';
-    }
-    if(e.date!=lastDate){
-      lastDate=e.date;
-      var ds=dayStat[e.date];
-      html+='<tr class="daysep"><td colspan="6">◆ '+fmtDateDW(e.date)
-        +' · <span class="gr">✅ '+ds.done+'</span> · <span class="rd">❌ '+ds.fail+'</span> · <span style="color:#E5C97E">⏳ '+ds.plan+'</span></td></tr>';
-    }
-    var sc='st-'+e.status,ovd=(e.status=='plan'&&d<tm);
-    var st=(streaks[e.name]&&streaks[e.name]>=1)?' <span class="streak">🔥'+streaks[e.name]+'</span>':'';
-    html+='<tr eid="'+e.id+'" onclick="rowClick(this,event)" ondblclick="editCommentRow(this,\'task\')">'
-      +'<td'+(ovd?' class="ovd"':'')+'>'+(ovd?'⚠ ':'')+fmtDateDW(e.date)+'</td>'
-      +'<td>'+esc(e.name)+st+'</td><td>'+e.param+'</td>'
-      +'<td>'+e.xp+'</td><td class="'+sc+'">'+STATUS_RU[e.status]+'</td><td>'+esc(e.note||'')+'</td></tr>';
-  }
-  $('taskBody').innerHTML=html||'<tr><td colspan="6" style="color:#9C8A5A;font-style:italic">Пока пусто — добавьте первую задачу!</td></tr>';
-}
-function applyTaskFilter(){
-  var v=trim($('taskFilterInp').value);
-  if(!v){taskFilter=null;renderTasks();return;}
-  var d=parseRuDate(v);if(!d){alert('Формат даты: дд.мм.гггг.');return;}
-  taskFilter=fmtISO(d);renderTasks();
-}
-function openAddTask(){
-  var opts='',i;
-  for(i=0;i<DATA.tasks.length;i++){opts+='<option value="'+DATA.tasks[i].id+'">'+esc(DATA.tasks[i].name)+'</option>';}
-  showModal('<h3 class="g" style="color:#E9C968">➕ Новая задача</h3>'
-   +'<div class="fld"><label>Даты — одна или несколько (через запятую; диапазон через дефис, напр. 02.11.2026-08.11.2026):</label>'
-   +'<textarea id="m_dates" rows="2">'+defaultDateStr()+'</textarea></div>'
-   +'<div class="fld"><label>Задача из справочника:</label><select id="m_task">'+opts+'</select></div>'
-   +'<div class="fld"><label>Комментарий:</label><input id="m_note"></div>'
-   +'<div class="acts"><button class="btn" onclick="closeModal()">Отмена</button> <button class="btn pr" onclick="doAddTask()">Добавить</button></div>');
-}
-function doAddTask(){
-  var pr=parseDatesMulti($('m_dates').value);
-  if(pr.bad.length){alert('Не удалось распознать: '+pr.bad.join(', ')+'\nФормат: дд.мм.гггг; диапазоны: 02.11.2026-08.11.2026');return;}
-  if(!pr.dates.length){alert('Укажите хотя бы одну дату.');return;}
-  if(pr.dates.length>400){alert('Слишком много дат (больше 400).');return;}
-  var tid=parseInt($('m_task').value,10),t=null,i;
-  for(i=0;i<DATA.tasks.length;i++){if(DATA.tasks[i].id==tid)t=DATA.tasks[i];}
-  if(!t){alert('Выберите задачу.');return;}
-  var note=trim($('m_note').value);
-  for(i=0;i<pr.dates.length;i++){
-    DATA.entries.push({id:DATA.nextId++,kind:'task',date:fmtISO(pr.dates[i]),name:t.name,param:t.param,xp:t.xp,pen:t.pen,status:'plan',note:note});
-  }
-  saveData();closeModal();renderTasks();
-}
-
-// ================= ЖУРНАЛ ДЕЛ =================
-function renderChores(){
-  var es=[],i;
-  for(i=0;i<DATA.entries.length;i++){if(DATA.entries[i].kind=='chore')es.push(DATA.entries[i]);}
-  es.sort(function(a,b){return a.date<b.date?1:-1;});
-  var tm=todayMidnight(),dayStat={};
-  for(i=0;i<es.length;i++){
-    if(choreFilter&&es[i].date!=choreFilter)continue;
-    var dd=es[i].date;if(!dayStat[dd])dayStat[dd]={done:0,fail:0,plan:0};dayStat[dd][es[i].status]++;
-  }
-  var html='',lastWeek='',lastDate='';
-  for(i=0;i<es.length;i++){
-    var e=es[i];
-    if(choreFilter&&e.date!=choreFilter)continue;
-    var d=isoToDate(e.date),wk=fmtISO(weekStart(d));
-    if(wk!=lastWeek){
-      lastWeek=wk;
-      var ws=weekStart(d),we=new Date(ws);we.setDate(ws.getDate()+6);
-      html+='<tr class="weeksep"><td colspan="5">Неделя: '+fmtDateDW(fmtISO(ws))+' — '+fmtDateDW(fmtISO(we))+'</td></tr>';
-    }
-    if(e.date!=lastDate){
-      lastDate=e.date;
-      var ds=dayStat[e.date];
-      html+='<tr class="daysep"><td colspan="5">◆ '+fmtDateDW(e.date)
-        +' · <span class="gr">✅ '+ds.done+'</span> · <span class="rd">❌ '+ds.fail+'</span> · <span style="color:#E5C97E">⏳ '+ds.plan+'</span></td></tr>';
-    }
-    var sc='st-'+e.status,ovd=(e.status=='plan'&&d<tm);
-    html+='<tr eid="'+e.id+'" onclick="rowClick(this,event)" ondblclick="editCommentRow(this,\'chore\')">'
-      +'<td'+(ovd?' class="ovd"':'')+'>'+(ovd?'⚠ ':'')+fmtDateDW(e.date)+'</td>'
-      +'<td>'+esc(e.name)+'</td><td>'+(e.points||DATA.settings.chore_points)+'</td>'
-      +'<td class="'+sc+'">'+STATUS_RU[e.status]+'</td><td>'+esc(e.note||'')+'</td></tr>';
-  }
-  $('choreBody').innerHTML=html||'<tr><td colspan="5" style="color:#9C8A5A;font-style:italic">Пока пусто — добавьте первое дело!</td></tr>';
-}
-function applyChoreFilter(){
-  var v=trim($('choreFilterInp').value);
-  if(!v){choreFilter=null;renderChores();return;}
-  var d=parseRuDate(v);if(!d){alert('Формат даты: дд.мм.гггг.');return;}
-  choreFilter=fmtISO(d);renderChores();
-}
-function openAddChore(){
-  showModal('<h3 class="g" style="color:#E9C968">➕ Новое дело</h3>'
-   +'<div class="fld"><label>Даты — одна или несколько (через запятую; диапазон через дефис):</label>'
-   +'<textarea id="m_dates" rows="2">'+defaultDateStr()+'</textarea></div>'
-   +'<div class="fld"><label>Дело:</label><input id="m_name"></div>'
-   +'<div class="fld"><label>Очки Дисциплины:</label><input id="m_pts" value="'+DATA.settings.chore_points+'" style="width:80px"></div>'
-   +'<div class="fld"><label>Комментарий:</label><input id="m_note"></div>'
-   +'<div class="acts"><button class="btn" onclick="closeModal()">Отмена</button> <button class="btn pr" onclick="doAddChore()">Добавить</button></div>');
-}
-function doAddChore(){
-  var pr=parseDatesMulti($('m_dates').value);
-  if(pr.bad.length){alert('Не удалось распознать: '+pr.bad.join(', ')+'\nФормат: дд.мм.гггг.');return;}
-  if(!pr.dates.length){alert('Укажите хотя бы одну дату.');return;}
-  if(pr.dates.length>400){alert('Слишком много дат (больше 400).');return;}
-  var name=trim($('m_name').value);if(!name){alert('Впишите текст дела.');return;}
-  var pts=parseInt($('m_pts').value,10);if(isNaN(pts)||pts<1)pts=DATA.settings.chore_points;
-  var note=trim($('m_note').value);
-  for(var i=0;i<pr.dates.length;i++){
-    DATA.entries.push({id:DATA.nextId++,kind:'chore',date:fmtISO(pr.dates[i]),name:name,points:pts,status:'plan',note:note});
-  }
-  saveData();closeModal();renderChores();
-}
-
-// ================= КОММЕНТАРИИ =================
-function openCommentEditor(e,kind){
-  EDIT_COMMENT_ID=e.id;EDIT_COMMENT_KIND=kind;
-  showModal('<h3 class="g" style="color:#E9C968">✏ Комментарий</h3>'
-   +'<div class="fld"><label>'+esc(e.name)+' · '+fmtDateDW(e.date)+'</label>'
-   +'<textarea id="m_comment" rows="4"></textarea></div>'
-   +'<div class="acts"><button class="btn" onclick="closeModal()">Отмена</button> <button class="btn pr" onclick="doSaveComment()">Сохранить</button></div>');
-  $('m_comment').value=e.note||'';
-}
-function editComment(kind){
-  var tbId=kind=='task'?'taskBody':'choreBody';
-  var ids=getSelected(tbId);
-  if(!ids.length){alert('Выделите строку — для неё откроется комментарий.');return;}
-  if(ids.length>1){alert('Комментарий редактируется у одной записи.');return;}
-  var e=findEntry(ids[0]);if(e)openCommentEditor(e,kind);
-}
-function editCommentRow(el,kind){
-  var id=parseInt(el.getAttribute('eid'),10);var e=findEntry(id);if(e)openCommentEditor(e,kind);
-}
-function doSaveComment(){
-  var e=findEntry(EDIT_COMMENT_ID);
-  if(e){e.note=trim($('m_comment').value);saveData();}
-  closeModal();
-  if(EDIT_COMMENT_KIND=='task')renderTasks();else renderChores();
-}
-
-// ================= ОБЩИЕ ДЕЙСТВИЯ =================
-function setStatus(kind,st){
-  var tbId=kind=='task'?'taskBody':'choreBody';
-  var ids=getSelected(tbId);
-  if(!ids.length){alert('Сначала выделите строку (клик; Ctrl+клик — несколько).');return;}
-  var i;
-  for(i=0;i<ids.length;i++){var e=findEntry(ids[i]);if(e)e.status=st;}
-  saveData();
-  if(kind=='task')renderTasks();else renderChores();
-  renderHero();checkLevelUps();
-}
-function repeatEntry(kind){
-  var tbId=kind=='task'?'taskBody':'choreBody';
-  var ids=getSelected(tbId);
-  if(!ids.length){alert('Выделите строку, которую хотите повторить.');return;}
-  var src=findEntry(ids[0]);
-  var nd=prompt('Новая дата (дд.мм.гггг):',fmtRU(src.date));
-  if(nd===null)return;
-  var d=parseRuDate(nd);if(!d){alert('Формат даты: дд.мм.гггг.');return;}
-  var ne={},k;for(k in src){if(src.hasOwnProperty(k))ne[k]=src[k];}
-  ne.id=DATA.nextId++;ne.date=fmtISO(d);ne.status='plan';
-  DATA.entries.push(ne);saveData();
-  if(kind=='task')renderTasks();else renderChores();
-}
-function delEntries(kind){
-  var tbId=kind=='task'?'taskBody':'choreBody';
-  var ids=getSelected(tbId);
-  if(!ids.length){alert('Выделите строки для удаления.');return;}
-  if(!confirm('Удалить записей: '+ids.length+'?'))return;
-  var es=[],i,j,keep;
-  for(i=0;i<DATA.entries.length;i++){
-    keep=true;for(j=0;j<ids.length;j++){if(DATA.entries[i].id==ids[j])keep=false;}
-    if(keep)es.push(DATA.entries[i]);
-  }
-  DATA.entries=es;saveData();
-  if(kind=='task')renderTasks();else renderChores();
-  renderHero();checkLevelUps();
-}
-
-// ================= СТАТИСТИКА =================
-function renderStatsOptions(){
-  var sel=$('monthSelect'),i;
-  if(sel.options.length==0){
-    var html='',cur=new Date().getMonth();
-    for(i=1;i<=12;i++){html+='<option value="'+(i-1)+'"'+((i-1)==cur?' selected':'')+'>'+MNAMES[i]+'</option>';}
-    sel.innerHTML=html;
-  }
-  var years={},es=DATA.entries,now=new Date().getFullYear();
-  years[now]=true;
-  for(i=0;i<es.length;i++){var y=parseInt(es[i].date.substring(0,4),10);if(!isNaN(y))years[y]=true;}
-  var list=[],k;for(k in years){if(years.hasOwnProperty(k))list.push(parseInt(k,10));}
-  list.sort(function(a,b){return a-b;});
-  var ys=$('yearSelect'),prev=ys.value?parseInt(ys.value,10):now,yh='',found=false;
-  for(i=0;i<list.length;i++){if(list[i]==prev)found=true;yh+='<option value="'+list[i]+'">'+list[i]+'</option>';}
-  ys.innerHTML=yh;ys.value=String(found?prev:now);
-}
-function showMonth(){
-  var mo=parseInt($('monthSelect').value,10),y=parseInt($('yearSelect').value,10);
-  if(isNaN(y)){alert('Выберите год.');return;}
-  var d1=new Date(y,mo,1),last=new Date(y,mo+1,0).getDate(),d2=new Date(y,mo,last);
-  showPeriod(d1,d2,'Итоги: '+MNAMES[mo+1]+' '+y);
-}
-function showWeek(){
-  var d=parseRuDate($('weekInp').value);
-  if(!d){alert('Введите день из нужной недели (дд.мм.гггг).');return;}
-  var mon=weekStart(d),sun=new Date(mon);sun.setDate(mon.getDate()+6);
-  showPeriod(mon,sun,'Неделя: '+fmtDateDW(fmtISO(mon))+' — '+fmtDateDW(fmtISO(sun)));
-}
-function showPeriod(d1,d2,title){
-  $('statsTitle').innerHTML=title;
-  var c=compute(d1,d2);
-  var pct=(c.cnt.done+c.cnt.fail)?Math.round(c.cnt.done/(c.cnt.done+c.cnt.fail)*100)+'%':'—';
-  var items=[
-   ['Задач запланировано',c.cnt.plan,''],['Задач выполнено',c.cnt.done,'gr'],
-   ['Задач провалено',c.cnt.fail,'rd'],['Успешность задач',pct,'gd'],
-   ['Дел выполнено',c.cnt.ch_done,'gr'],['Дел провалено',c.cnt.ch_fail,'rd'],
-   ['Очков от задач',c.xpT,''],['Очков от дел',c.xpC,''],['ИТОГО очков',c.xpT+c.xpC,'gd']
-  ];
-  var html='',i;
-  for(i=0;i<items.length;i++){html+='<div class="card"><div class="lbl">'+items[i][0]+'</div><div class="val '+items[i][2]+'">'+items[i][1]+'</div></div>';}
-  $('statsGrid').innerHTML=html;
-  var ph='',blocks;
-  for(i=0;i<PARAMS.length;i++){
-    var p=PARAMS[i],pts=c.pts[p.name];blocks=Math.min(30,Math.round(pts/5));
-    ph+='<div class="prow"><span class="nm">'+p.ic+' '+p.name+'</span><span class="pt">'+pts+'</span>'
-      +'<span class="bl">'+rep('█',blocks)+rep('░',Math.max(0,30-blocks))+'</span></div>';
-  }
-  $('paramsStat').innerHTML=ph;
-}
-
-// ================= СПРАВОЧНИК =================
-function renderRef(){
-  var streaks=computeStreaks(),html='',i;
-  for(i=0;i<DATA.tasks.length;i++){
-    var t=DATA.tasks[i],stN=streaks[t.name]||0;
-    html+='<tr eid="'+t.id+'" onclick="rowClick(this,event)" ondblclick="editRefRow(this)">'
-      +'<td>'+esc(t.name)+'</td><td>'+t.param+'</td><td>'+t.xp+'</td><td>'+t.pen+'</td>'
-      +'<td>'+(stN>0?'<span class="streak">🔥 '+stN+'</span>':'—')+'</td></tr>';
-  }
-  $('refBody').innerHTML=html;
-  var S=DATA.settings;
-  $('set_disc_bonus').value=S.disc_bonus;$('set_disc_penalty').value=S.disc_penalty;
-  $('set_chore_points').value=S.chore_points;$('set_chore_penalty').value=S.chore_penalty;
-  $('set_xp_per_level').value=S.xp_per_level;$('set_hero_level_xp').value=S.hero_level_xp;
-}
-function openTaskDef(t){
-  EDIT_ID=t?t.id:0;
-  var popts='',i;
-  for(i=0;i<PARAMS.length;i++){popts+='<option value="'+PARAMS[i].name+'"'+(t&&t.param==PARAMS[i].name?' selected':'')+'>'+PARAMS[i].name+'</option>';}
-  showModal('<h3 class="g" style="color:#E9C968">'+(t?'✏ Изменить задачу':'➕ Новая задача')+'</h3>'
-   +'<div class="fld"><label>Название:</label><input id="m_name" value="'+(t?esc(t.name):'')+'"></div>'
-   +'<div class="fld"><label>Параметр:</label><select id="m_param">'+popts+'</select></div>'
-   +'<div class="fld"><label>Очки успеха:</label><input id="m_xp" value="'+(t?t.xp:10)+'" style="width:80px"> '
-   +'<label style="display:inline;margin-left:14px">Штраф провала:</label><input id="m_pen" value="'+(t?t.pen:5)+'" style="width:80px"></div>'
-   +'<div class="acts"><button class="btn" onclick="closeModal()">Отмена</button> <button class="btn pr" onclick="doSaveTaskDef()">Сохранить</button></div>');
-}
-function doSaveTaskDef(){
-  var name=trim($('m_name').value);if(!name){alert('Введите название задачи.');return;}
-  var xp=parseInt($('m_xp').value,10),pen=parseInt($('m_pen').value,10);
-  if(isNaN(xp)||xp<1){alert('Очки успеха — целое число не меньше 1.');return;}
-  if(isNaN(pen)||pen<0){alert('Штраф — целое число не меньше 0.');return;}
-  var obj={name:name,param:$('m_param').value,xp:xp,pen:pen};
-  if(EDIT_ID){var i;for(i=0;i<DATA.tasks.length;i++){if(DATA.tasks[i].id==EDIT_ID){DATA.tasks[i].name=obj.name;DATA.tasks[i].param=obj.param;DATA.tasks[i].xp=obj.xp;DATA.tasks[i].pen=obj.pen;}}}
-  else{obj.id=DATA.nextTaskId++;DATA.tasks.push(obj);}
-  saveData();closeModal();renderRef();
-}
-function editSelectedRef(){
-  var ids=getSelected('refBody');if(!ids.length){alert('Выделите задачу в списке.');return;}
-  var i;for(i=0;i<DATA.tasks.length;i++){if(DATA.tasks[i].id==ids[0]){openTaskDef(DATA.tasks[i]);return;}}
-}
-function editRefRow(el){
-  var id=parseInt(el.getAttribute('eid'),10),i;
-  for(i=0;i<DATA.tasks.length;i++){if(DATA.tasks[i].id==id){openTaskDef(DATA.tasks[i]);return;}}
-}
-function delRef(){
-  var ids=getSelected('refBody');if(!ids.length){alert('Выделите задачу в списке.');return;}
-  if(!confirm('Удалить задач из справочника: '+ids.length+'? Записи в журналах останутся.'))return;
-  var ts=[],i,j,keep;
-  for(i=0;i<DATA.tasks.length;i++){keep=true;for(j=0;j<ids.length;j++){if(DATA.tasks[i].id==ids[j])keep=false;}if(keep)ts.push(DATA.tasks[i]);}
-  DATA.tasks=ts;saveData();renderRef();
-}
-function saveRules(){
-  var keys=['disc_bonus','disc_penalty','chore_points','chore_penalty','xp_per_level','hero_level_xp'],i,vals={};
-  for(i=0;i<keys.length;i++){
-    var v=parseInt($('set_'+keys[i]).value,10);
-    if(isNaN(v)||v<0){alert('Все значения — целые числа не меньше 0.');return;}
-    vals[keys[i]]=v;
-  }
-  for(i=0;i<keys.length;i++){DATA.settings[keys[i]]=vals[keys[i]];}
-  saveData();alert('Правила сохранены!');
-}
-
-// ================= МОДАЛКА =================
-function showModal(h){$('modal').innerHTML=h;var bg=$('modalBg');bg.style.display='flex';bg.className='show';}
-function closeModal(){var bg=$('modalBg');bg.style.display='none';bg.className='';}
-function bgClick(e){e=e||window.event;var t=e.srcElement||e.target;if(t&&t.id=='modalBg')closeModal();}
-
-// ================= РЕЗЕРВНЫЕ КОПИИ (текстом) =================
-function makeBackup(){
-  var json=JSON.stringify(DATA,null,2);
-  showModal('<h3 class="g" style="color:#E9C968">📤 Резервная копия</h3>'
-   +'<div class="fld"><label>Скопируй весь текст ниже и сохрани его в заметке, файле или облаке.</label>'
-   +'<textarea id="bk_text" rows="12"></textarea></div>'
-   +'<div class="acts"><button class="btn" onclick="closeModal()">Закрыть</button> '
-   +'<button class="btn pr" onclick="selectBackupText()">Выделить всё</button></div>');
-  $('bk_text').value=json;
-}
-function selectBackupText(){
-  var ta=$('bk_text');if(!ta)return;ta.focus();
-  try{ta.setSelectionRange(0,ta.value.length);}catch(e){}
-  try{document.execCommand('selectAll');}catch(e){}
-}
-function loadBackup(){
-  showModal('<h3 class="g" style="color:#E9C968">📥 Восстановить копию</h3>'
-   +'<div class="fld"><label>Вставь сюда ранее сохранённый JSON и нажми «Восстановить».</label>'
-   +'<textarea id="restore_text" rows="12"></textarea></div>'
-   +'<div class="acts"><button class="btn" onclick="closeModal()">Отмена</button> '
-   +'<button class="btn pr" onclick="doRestoreBackup()">Восстановить</button></div>');
-}
-function doRestoreBackup(){
-  try{
-    var txt=$('restore_text').value,nd=JSON.parse(txt);
-    if(!nd||!nd.entries)throw new Error('В тексте нет данных игры');
-    DATA=nd;repairIds();saveData();LAST_LEVELS=snapshotLevels();closeModal();showTab(activeTab);
-    alert('Данные восстановлены!');
-  }catch(e){alert('Ошибка восстановления: '+e.message);}
-}
-
-// ================= СЛУЖЕБНОЕ =================
-function repairIds(){
-  var i,mx=0;
-  if(!DATA.nextId){for(i=0;i<DATA.entries.length;i++){if(DATA.entries[i].id>mx)mx=DATA.entries[i].id;}DATA.nextId=mx+1;}
-  mx=0;
-  if(!DATA.nextTaskId){for(i=0;i<DATA.tasks.length;i++){if(DATA.tasks[i].id>mx)mx=DATA.tasks[i].id;}DATA.nextTaskId=mx+1;}
-}
-function resetAll(){
-  if(!confirm('Начать новую игру? Все записи будут удалены.'))return;
-  DATA=defaultData();saveData();LAST_LEVELS=snapshotLevels();showTab('hero');
-}
-function init(){
-  DATA_FILE='localStorage: hero_data';
-  DATA=loadData();
-  if(!DATA||!DATA.entries){DATA=defaultData();}
-  repairIds();saveData();
-  LAST_LEVELS=snapshotLevels();
-  var saved=null;try{saved=localStorage.getItem('hero_tab');}catch(e){}
-  showTab((saved&&TABS.indexOf(saved)>=0)?saved:'hero');
-}
-</script>
-</body>
-</html>
+      +'<span class="bl">'+rep('█',blocks)+rep('░',
