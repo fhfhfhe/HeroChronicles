@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Хроники Героя</title>
 <style>
-*{box-sizing:border-box}
+:root{color-scheme:dark}
+*{box-sizing:border-box;scrollbar-color:#8A6D1B #241A12;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#241A12}
+::-webkit-scrollbar-thumb{background:#8A6D1B;border:2px solid #241A12;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#C9A227}
 body{margin:0;background:#171009;color:#F1E4C2;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:14px;overflow-x:hidden}
 h1,h2,h3,.g{font-family:Georgia,serif}
 #side{float:left;width:212px;background:#2A1E12;padding:14px 12px 20px;border-right:2px solid #8A6D1B;min-height:780px}
@@ -13,6 +18,7 @@ h1,h2,h3,.g{font-family:Georgia,serif}
 #logo small{display:block;color:#9C8A5A;font-size:11px;font-style:italic;font-weight:normal;margin-top:4px}
 .tbtn{display:block;width:100%;background:#3A2A16;color:#E9C968;border:1px solid #8A6D1B;padding:9px 12px;margin:5px 0;font-family:Georgia,serif;font-size:13px;font-weight:bold;cursor:pointer;text-align:left;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:rgba(201,162,39,.25)}
 .tbtn:hover{background:#4A3416}
+.tbtn:active{transform:translateY(1px)}
 .tbtn.on{background:#C9A227;color:#171009}
 .tbtn.rst{background:#4A1A14;color:#F5D0C0;border-color:#7A2A2A;margin-top:26px}
 #main{margin-left:238px;padding:16px 26px 40px}
@@ -25,10 +31,12 @@ h1,h2,h3,.g{font-family:Georgia,serif}
 .tbl td{padding:6px 8px;border-bottom:1px solid #3A2A16}
 .tbl tr:hover{background:#241A12}
 .tbl tr.sel{background:#4A3416}
-.tbl tr.weeksep td{background:#3A2A16;color:#E9C968;font-family:Georgia,serif;font-weight:bold;padding:5px 10px;border-top:1px solid #8A6D1B;border-bottom:1px solid #8A6D1B}
-.tbl tr.weeksep:hover{background:#3A2A16}
-.tbl tr.daysep td{background:#241A12;color:#D7B65C;font-family:Georgia,serif;font-size:12px;padding:4px 10px;border-bottom:1px solid #8A6D1B}
-.tbl tr.daysep:hover{background:#241A12}
+.tbl tr.weeksep td{background:#3A2A16;color:#E9C968;font-family:Georgia,serif;font-weight:bold;padding:6px 10px;border-top:1px solid #8A6D1B;border-bottom:1px solid #8A6D1B;cursor:pointer}
+.tbl tr.weeksep:hover td{background:#4A3416}
+.tbl tr.daysep td{background:#241A12;color:#D7B65C;font-family:Georgia,serif;font-size:12px;padding:5px 10px;border-bottom:1px solid #8A6D1B;cursor:pointer}
+.tbl tr.daysep:hover td{background:#2E2114}
+.arr{color:#C9A227;display:inline-block;width:14px}
+.hcounts{margin-left:10px;font-weight:normal;font-size:11px;white-space:nowrap}
 .st-done{color:#9CCB7B;font-weight:bold}
 .st-fail{color:#E08A7A;font-weight:bold}
 .st-plan{color:#E5C97E}
@@ -37,14 +45,18 @@ h1,h2,h3,.g{font-family:Georgia,serif}
 .toolbar{background:#2A1E12;border:1px solid #8A6D1B;padding:8px;margin:10px 0}
 .btn{background:#3A2A16;color:#E9C968;border:1px solid #8A6D1B;padding:6px 11px;font-family:Georgia,serif;font-size:12px;cursor:pointer;margin:2px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:rgba(201,162,39,.25)}
 .btn:hover{background:#4A3416}
+.btn:active{transform:translateY(1px)}
 .btn.pr{background:#C9A227;color:#171009;border-color:#E9C968;font-weight:bold}
 .btn.pr:hover{background:#E9C968}
 .btn.dg{background:#4A1A14;color:#F5D0C0;border-color:#7A2A2A}
 input,select,textarea{background:#241A12;color:#F1E4C2;border:1px solid #8A6D1B;padding:5px 8px;font-size:13px;font-family:Calibri,sans-serif}
 textarea{resize:vertical}
 .bar{background:#2A1E12;border:1px solid #8A6D1B;height:20px;position:relative;margin:6px 0}
-.barfill{background:#C9A227;height:20px}
+.barfill{background:#C9A227;height:20px;transition:width .35s ease}
+.barfill.full{background:#5E9C46}
 .bartxt{position:absolute;left:0;top:0;width:100%;text-align:center;font-size:11px;line-height:20px;color:#F1E4C2;font-family:Consolas,monospace}
+.dayprog{margin:6px 0 10px}
+.dp-top{display:flex;justify-content:space-between;color:#D7B65C;font-size:12px;margin-bottom:3px}
 .minibar{display:inline-block;width:200px;height:10px;background:#2A1E12;border:1px solid #8A6D1B;vertical-align:middle}
 .minifill{background:#C9A227;height:10px}
 .card{display:inline-block;width:205px;vertical-align:top;background:#2A1E12;border:1px solid #8A6D1B;padding:10px 12px;margin:4px 6px 4px 0}
@@ -63,7 +75,7 @@ textarea{resize:vertical}
 .herorow label{color:#D7B65C;margin-right:6px}
 #modalBg{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.75);z-index:50;align-items:center;justify-content:center;padding:12px}
 #modalBg.show{display:flex}
-#modal{background:#171009;border:2px solid #C9A227;padding:18px 22px;width:94vw;max-width:440px;max-height:90vh;overflow-y:auto;margin:0}
+#modal{background:#171009;border:2px solid #C9A227;padding:18px 22px;width:94vw;max-width:460px;max-height:90vh;overflow-y:auto;margin:0}
 .fld{margin:10px 0}
 .fld label{display:block;color:#D7B65C;font-size:12px;margin-bottom:3px}
 .fld input,.fld select{width:100%}
@@ -89,6 +101,7 @@ textarea{resize:vertical}
   .h2{font-size:18px}
   .tbl{font-size:12px}
   .tbl th,.tbl td{padding:5px 6px}
+  .hcounts{display:block;margin:2px 0 0 14px}
   .card{width:calc(50% - 6px);margin:3px 3px 3px 0}
   .statline{display:block;width:auto;margin:4px 0}
   .prow .nm{width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
@@ -129,7 +142,6 @@ textarea{resize:vertical}
     </div>
     <div class="bar" style="margin-top:12px"><div class="barfill" id="heroBar" style="width:0%"></div><div class="bartxt" id="heroBarTxt"></div></div>
     <div id="todayBox"></div>
-    <div id="weekBox"></div>
     <div class="sect">◆ ХАРАКТЕРИСТИКИ ◆</div>
     <div class="tblwrap">
     <table class="tbl">
@@ -142,7 +154,7 @@ textarea{resize:vertical}
 
   <div id="tab-tasks" style="display:none">
     <div class="h2">⚔ ЖУРНАЛ ЗАДАЧ</div>
-    <div class="hint">Клик — выделить, двойной клик — комментарий. 🔥 — серия дней подряд, ⚠ — просроченная задача. Записи разбиты по неделям и дням.</div>
+    <div class="hint">Клик — выделить, двойной клик — комментарий. Нажмите на заголовок дня или недели, чтобы свернуть список. 🔥 — серия, ⚠ — просрочка.</div>
     <div class="toolbar">
       <button class="btn pr" onclick="openAddTask()">➕ Добавить задачу</button>
       <button class="btn" onclick="setStatus('task','done')">✅ Выполнено</button>
@@ -154,6 +166,12 @@ textarea{resize:vertical}
       <input id="taskFilterInp" style="width:100px" placeholder="дд.мм.гггг">
       <button class="btn" onclick="applyTaskFilter()">OK</button>
       <button class="btn" onclick="taskFilter=null;$('taskFilterInp').value='';renderTasks()">Все</button>
+      <div style="margin-top:6px">
+        <span style="color:#D7B65C">Списки:</span>
+        <button class="btn" onclick="expandAll('task')">▾ Развернуть всё</button>
+        <button class="btn" onclick="collapseAll('task')">▸ Свернуть всё</button>
+        <button class="btn" onclick="collapsePast('task')">▸ Свернуть прошедшие</button>
+      </div>
     </div>
     <div class="tblwrap" style="max-height:60vh;border:1px solid #8A6D1B">
       <table class="tbl">
@@ -165,7 +183,7 @@ textarea{resize:vertical}
 
   <div id="tab-chores" style="display:none">
     <div class="h2">📋 ЖУРНАЛ ДЕЛ</div>
-    <div class="hint">Дела — всё, что не задачи: быт, встречи, поездки. Двойной клик — комментарий. ⚠ — просроченное дело.</div>
+    <div class="hint">Дела — всё, что не задачи. Нажмите на заголовок дня или недели, чтобы свернуть список. Двойной клик — комментарий. ⚠ — просрочка.</div>
     <div class="toolbar">
       <button class="btn pr" onclick="openAddChore()">➕ Добавить дело</button>
       <button class="btn" onclick="setStatus('chore','done')">✅ Выполнено</button>
@@ -177,6 +195,12 @@ textarea{resize:vertical}
       <input id="choreFilterInp" style="width:100px" placeholder="дд.мм.гггг">
       <button class="btn" onclick="applyChoreFilter()">OK</button>
       <button class="btn" onclick="choreFilter=null;$('choreFilterInp').value='';renderChores()">Все</button>
+      <div style="margin-top:6px">
+        <span style="color:#D7B65C">Списки:</span>
+        <button class="btn" onclick="expandAll('chore')">▾ Развернуть всё</button>
+        <button class="btn" onclick="collapseAll('chore')">▸ Свернуть всё</button>
+        <button class="btn" onclick="collapsePast('chore')">▸ Свернуть прошедшие</button>
+      </div>
     </div>
     <div class="tblwrap" style="max-height:60vh;border:1px solid #8A6D1B">
       <table class="tbl">
@@ -258,7 +282,6 @@ textarea{resize:vertical}
 <div id="errbar"><span id="errbarText"></span><button class="btn" onclick="document.getElementById('errbar').style.display='none'">×</button></div>
 
 <script>
-/* Сторож запуска: работает даже если основной скрипт сломан */
 window.__heroBoot={ok:false,err:null};
 window.onerror=function(msg,src,line){
   window.__heroBoot.err=String(msg)+(line?' (строка '+line+')':'');
@@ -277,7 +300,7 @@ function __heroShowBootError(){
 }
 function __heroReload(){location.reload();}
 function __heroResetData(){
-  try{localStorage.removeItem('hero_data');localStorage.removeItem('hero_tab');}catch(e){}
+  try{localStorage.removeItem('hero_data');localStorage.removeItem('hero_tab');localStorage.removeItem('hero_collapse');}catch(e){}
   location.reload();
 }
 window.addEventListener('load',function(){setTimeout(function(){if(!window.__heroBoot.ok)__heroShowBootError();},1200);});
@@ -285,12 +308,13 @@ window.addEventListener('load',function(){setTimeout(function(){if(!window.__her
 
 <script>
 // ================= ДАННЫЕ =================
-var APP_VERSION='1.4 (Android)';
+var APP_VERSION='1.5 (Android)';
 var DATA=null,activeTab='hero',taskFilter=null,choreFilter=null,EDIT_ID=0,WARNED=false;
 var EDIT_COMMENT_ID=0,EDIT_COMMENT_KIND='task';
 var LAST_LEVELS=null,_toastTimer=null;
 var TABS=['hero','tasks','chores','stats','ref','save'];
 var SETTINGS_DEFAULTS={disc_bonus:2,disc_penalty:1,chore_points:5,chore_penalty:2,xp_per_level:100,hero_level_xp:200};
+var COLLAPSE={task:{days:{},weeks:{}},chore:{days:{},weeks:{}}};
 
 var PARAMS=[
  {ic:'💪',name:'Сила',desc:'Тренировка'},
@@ -313,7 +337,6 @@ function rep(ch,n){var s='',i;for(i=0;i<n;i++)s+=ch;return s;}
 function pad2(n){return (n<10?'0':'')+n;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-// ===== сохранение =====
 function saveData(){
   try{localStorage.setItem('hero_data',JSON.stringify(DATA));}
   catch(e){if(!WARNED){WARNED=true;alert('Не удалось сохранить данные: '+e.message);}}
@@ -365,7 +388,6 @@ function defaultData(){
     tasks:tasks,entries:entries,nextId:19,nextTaskId:11};
 }
 
-// ===== самопочинка данных =====
 function fixSettings(){
   if(!DATA.settings||typeof DATA.settings!=='object')DATA.settings={};
   for(var k in SETTINGS_DEFAULTS){
@@ -436,6 +458,7 @@ function parseRuDate(s){
 function fmtISO(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
 function fmtRU(iso){var p=iso.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
 function isoToDate(iso){var p=iso.split('-');return new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10));}
+function isoInputToDate(v){v=String(v||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;var d=isoToDate(v);return fmtISO(d)==v?d:null;}
 function defaultDateStr(){var t=new Date();return pad2(t.getDate())+'.'+pad2(t.getMonth()+1)+'.'+t.getFullYear();}
 function fmtDateDW(iso){var d=isoToDate(iso);return DAYSN[d.getDay()]+' '+fmtRU(iso);}
 function weekStart(d){var wd=d.getDay()||7;var m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-(wd-1));return m;}
@@ -470,6 +493,113 @@ function parseDatesMulti(raw){
   }
   result.sort(function(a,b){return a<b?-1:(a>b?1:0);});
   return {dates:result,bad:bad};
+}
+
+// ================= ВЫБОР ДАТ В МОДАЛКЕ =================
+function dateFieldsHTML(){
+  var t=fmtISO(todayMidnight());
+  return '<div class="fld"><label>Как задать даты:</label><select id="m_mode" onchange="switchDateMode()">'
+   +'<option value="one">Одна дата — выбор из календаря</option>'
+   +'<option value="range">Промежуток дат</option>'
+   +'<option value="list">Список дат / диапазоны текстом</option></select></div>'
+   +'<div class="fld" id="dm_one"><label>Дата:</label><input type="date" id="m_date_one" value="'+t+'"></div>'
+   +'<div class="fld" id="dm_range" style="display:none"><label>С даты:</label><input type="date" id="m_date_from" value="'+t+'">'
+   +'<label style="margin-top:6px">По дату:</label><input type="date" id="m_date_to" value="'+t+'"></div>'
+   +'<div class="fld" id="dm_list" style="display:none"><label>Даты через запятую; диапазон через дефис (02.11.2026-08.11.2026):</label>'
+   +'<textarea id="m_dates" rows="2">'+defaultDateStr()+'</textarea></div>'
+   +'<div class="fld"><label>Быстрый выбор:</label>'
+   +'<button class="btn" onclick="presetDates(\'today\')">Сегодня</button> '
+   +'<button class="btn" onclick="presetDates(\'tomorrow\')">Завтра</button> '
+   +'<button class="btn" onclick="presetDates(\'week\')">Ближайшие 7 дней</button></div>';
+}
+function switchDateMode(){
+  var m=$('m_mode').value;
+  $('dm_one').style.display=(m=='one')?'':'none';
+  $('dm_range').style.display=(m=='range')?'':'none';
+  $('dm_list').style.display=(m=='list')?'':'none';
+}
+function presetDates(p){
+  var t=todayMidnight(),d;
+  if(p=='today'){$('m_mode').value='one';$('m_date_one').value=fmtISO(t);}
+  else if(p=='tomorrow'){d=new Date(t);d.setDate(d.getDate()+1);$('m_mode').value='one';$('m_date_one').value=fmtISO(d);}
+  else{d=new Date(t);d.setDate(d.getDate()+6);$('m_mode').value='range';$('m_date_from').value=fmtISO(t);$('m_date_to').value=fmtISO(d);}
+  switchDateMode();
+}
+function collectDates(){
+  var mode=$('m_mode')?$('m_mode').value:'list';
+  if(mode=='one'){
+    var d=isoInputToDate($('m_date_one').value);
+    return d?{dates:[d],bad:[]}:{dates:[],bad:['дата не выбрана']};
+  }
+  if(mode=='range'){
+    var a=isoInputToDate($('m_date_from').value),b=isoInputToDate($('m_date_to').value);
+    if(!a||!b)return{dates:[],bad:['промежуток не задан']};
+    if(b<a){var t=a;a=b;b=t;}
+    var out=[],cur=new Date(a.getFullYear(),a.getMonth(),a.getDate()),end=new Date(b.getFullYear(),b.getMonth(),b.getDate());
+    while(cur<=end&&out.length<=400){out.push(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()));cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1);}
+    return{dates:out,bad:[]};
+  }
+  return parseDatesMulti($('m_dates').value);
+}
+
+// ================= СВЁРТЫВАНИЕ СПИСКОВ =================
+function colState(kind){return kind=='task'?COLLAPSE.task:COLLAPSE.chore;}
+function saveCollapse(){try{localStorage.setItem('hero_collapse',JSON.stringify(COLLAPSE));}catch(e){}}
+function fixCollapse(){
+  if(!COLLAPSE||typeof COLLAPSE!=='object')COLLAPSE={};
+  var kinds=['task','chore'],i,k;
+  for(i=0;i<2;i++){
+    k=kinds[i];
+    if(!COLLAPSE[k]||typeof COLLAPSE[k]!=='object')COLLAPSE[k]={};
+    if(!COLLAPSE[k].days||typeof COLLAPSE[k].days!=='object')COLLAPSE[k].days={};
+    if(!COLLAPSE[k].weeks||typeof COLLAPSE[k].weeks!=='object')COLLAPSE[k].weeks={};
+  }
+}
+function buildDefaultCollapse(){
+  var c={task:{days:{},weeks:{}},chore:{days:{},weeks:{}}},tISO=fmtISO(todayMidnight()),i;
+  for(i=0;i<DATA.entries.length;i++){
+    var e=DATA.entries[i];
+    if(e.date<tISO){(e.kind=='task'?c.task:c.chore).days[e.date]=true;}
+  }
+  return c;
+}
+function toggleDay(kind,date){
+  var s=colState(kind);
+  if(s.days[date])delete s.days[date];else s.days[date]=true;
+  saveCollapse();
+  if(kind=='task')renderTasks();else renderChores();
+}
+function toggleWeek(kind,wk){
+  var s=colState(kind);
+  if(s.weeks[wk])delete s.weeks[wk];else s.weeks[wk]=true;
+  saveCollapse();
+  if(kind=='task')renderTasks();else renderChores();
+}
+function expandAll(kind){
+  var s=colState(kind);s.days={};s.weeks={};saveCollapse();
+  if(kind=='task')renderTasks();else renderChores();
+}
+function collapseAll(kind){
+  var s=colState(kind);s.days={};s.weeks={};
+  for(var i=0;i<DATA.entries.length;i++){
+    var e=DATA.entries[i];if(e.kind!=kind)continue;
+    s.weeks[fmtISO(weekStart(isoToDate(e.date)))]=true;
+  }
+  saveCollapse();
+  if(kind=='task')renderTasks();else renderChores();
+}
+function collapsePast(kind){
+  var s=colState(kind),tm=todayMidnight();
+  for(var i=0;i<DATA.entries.length;i++){
+    var e=DATA.entries[i];if(e.kind!=kind)continue;
+    var d=isoToDate(e.date);
+    if(d<tm){
+      var ws=weekStart(d),we=new Date(ws);we.setDate(ws.getDate()+6);
+      if(we<tm)s.weeks[fmtISO(ws)]=true;else s.days[e.date]=true;
+    }
+  }
+  saveCollapse();
+  if(kind=='task')renderTasks();else renderChores();
 }
 
 // ================= ВЫЧИСЛЕНИЯ =================
@@ -571,7 +701,6 @@ function renderHero(){
   $('heroBar').style.width=Math.round(rem/S.hero_level_xp*100)+'%';
   $('heroBarTxt').innerHTML=rem+' / '+S.hero_level_xp+' до нового уровня';
   renderToday();
-  renderWeek();
   var html='';
   for(i=0;i<PARAMS.length;i++){
     var p=PARAMS[i],pts=c.pts[p.name];
@@ -588,24 +717,28 @@ function renderHero(){
   $('paramsBody').innerHTML=html;
 }
 
-// ================= ПОДВИГИ НА СЕГОДНЯ =================
+// ================= ПОДВИГИ НА СЕГОДНЯ + ПРОГРЕСС ДНЯ =================
 function renderToday(){
   var todayISO=fmtISO(todayMidnight());
-  var items=[],i,e;
+  var items=[],i,e,total=0,doneC=0,failC=0;
   for(i=0;i<DATA.entries.length;i++){
     e=DATA.entries[i];
-    if(e.date==todayISO&&e.status=='plan')items.push(e);
+    if(e.date!=todayISO)continue;
+    total++;
+    if(e.status=='done')doneC++;
+    else if(e.status=='fail')failC++;
+    else items.push(e);
   }
   items.sort(function(a,b){return (a.kind=='task'?0:1)-(b.kind=='task'?0:1);});
-  var doneC=0,failC=0;
-  for(i=0;i<DATA.entries.length;i++){
-    e=DATA.entries[i];
-    if(e.date==todayISO){if(e.status=='done')doneC++;else if(e.status=='fail')failC++;}
-  }
+  var pct=total?Math.round(doneC/total*100):0;
+  var full=(total>0&&doneC==total);
   var streaks=computeStreaks();
   var h='<div class="sect">◆ ПОДВИГИ НА СЕГОДНЯ · '+fmtDateDW(todayISO)+' ◆</div>';
+  h+='<div class="dayprog"><div class="dp-top"><span>Прогресс дня</span><span>'+doneC+' / '+total+' · '+pct+'%</span></div>'
+    +'<div class="bar"><div class="barfill'+(full?' full':'')+'" style="width:'+pct+'%"></div>'
+    +'<div class="bartxt">'+(total?(full?'День закрыт! ⚜':'Выполнено '+doneC+' из '+total+(failC?' · провалено '+failC:'')):'На сегодня план пуст')+'</div></div></div>';
   if(!items.length){
-    h+='<div class="hint" style="padding:6px 0">На сегодня подвигов не запланировано. '
+    h+='<div class="hint" style="padding:6px 0">'+(total?'Все подвиги на сегодня отмечены. ':'На сегодня подвигов не запланировано. ')
       +'<button class="btn" onclick="showTab(\'tasks\');openAddTask()">➕ Запланировать задачу</button> '
       +'<button class="btn" onclick="showTab(\'chores\');openAddChore()">➕ Добавить дело</button></div>';
   }else{
@@ -616,45 +749,13 @@ function renderToday(){
       var what=e.kind=='task'?e.param:'Дисциплина';
       var pts=e.kind=='task'?e.xp:(e.points||DATA.settings.chore_points);
       var st=(e.kind=='task'&&streaks[e.name])?' <span class="streak">🔥'+streaks[e.name]+'</span>':'';
-      h+='<tr><td style="text-align:center">'+ic+'</td><td>'+esc(e.name)+st+'</td><td>'+what+'</td><td>'+pts+'</td>'
+      h+='<tr><td style="text-align:center">'+ic+'</td><td>'+esc(e.name)+st+'</td><td>'+esc(what)+'</td><td>'+pts+'</td>'
         +'<td><button class="btn" onclick="quickMark('+e.id+',\'done\')">✅</button> '
         +'<button class="btn dg" onclick="quickMark('+e.id+',\'fail\')">❌</button></td></tr>';
     }
     h+='</tbody></table></div>';
   }
-  h+='<div class="hint">Уже сегодня: выполнено — '+doneC+', провалено — '+failC+'.</div>';
   $('todayBox').innerHTML=h;
-}
-
-// ================= ИТОГ НЕДЕЛИ =================
-function renderWeek(){
-  var ws=weekStart(todayMidnight());
-  var we=new Date(ws);we.setDate(ws.getDate()+6);
-  var c=compute(ws,we);
-  var streaks=computeStreaks();
-  var best=0,bestName='',nm;
-  for(nm in streaks){if(streaks.hasOwnProperty(nm)&&streaks[nm]>best){best=streaks[nm];bestName=nm;}}
-  var pct=(c.cnt.done+c.cnt.fail)?Math.round(c.cnt.done/(c.cnt.done+c.cnt.fail)*100)+'%':'—';
-  var h='<div class="sect">◆ ИТОГ НЕДЕЛИ · '+fmtDateDW(fmtISO(ws))+' — '+fmtDateDW(fmtISO(we))+' ◆</div>';
-  h+='<div class="tblwrap"><table class="tbl"><thead><tr>'
-    +'<th>Подвигов</th><th>Провалов</th><th>Успешность</th><th>Очков за неделю</th><th>Лучшая серия</th>'
-    +'</tr></thead><tbody><tr>'
-    +'<td class="gr" style="font-weight:bold;font-size:15px">'+c.cnt.done+'</td>'
-    +'<td class="rd" style="font-weight:bold;font-size:15px">'+c.cnt.fail+'</td>'
-    +'<td class="gd" style="font-weight:bold;font-size:15px">'+pct+'</td>'
-    +'<td class="gd" style="font-weight:bold;font-size:15px">'+(c.xpT+c.xpC)+'</td>'
-    +'<td style="font-weight:bold;font-size:15px">'+(best>0?'🔥 '+best:'—')+'</td>'
-    +'</tr></tbody></table></div>';
-  if(best>0&&bestName)h+='<div class="hint">Лучшая серия: «'+esc(bestName)+'» — '+best+' дн. подряд.</div>';
-  h+='<div style="margin-top:4px">';
-  for(var i=0;i<PARAMS.length;i++){
-    var p=PARAMS[i],pts=c.pts[p.name];
-    var blocks=Math.min(30,Math.round(pts/5));
-    h+='<div class="prow"><span class="nm">'+p.ic+' '+p.name+'</span><span class="pt">'+pts+'</span>'
-      +'<span class="bl">'+rep('█',blocks)+rep('░',Math.max(0,30-blocks))+'</span></div>';
-  }
-  h+='</div><div class="hint">Полный отчёт — в «Статистике».</div>';
-  $('weekBox').innerHTML=h;
 }
 
 function quickMark(id,st){
@@ -682,32 +783,42 @@ function renderTasks(){
   var es=[],i;
   for(i=0;i<DATA.entries.length;i++){if(DATA.entries[i].kind=='task')es.push(DATA.entries[i]);}
   es.sort(function(a,b){return a.date<b.date?1:-1;});
-  var streaks=computeStreaks(),tm=todayMidnight(),dayStat={};
+  var streaks=computeStreaks(),tm=todayMidnight(),dayStat={},weekStat={};
   for(i=0;i<es.length;i++){
     if(taskFilter&&es[i].date!=taskFilter)continue;
-    var dd=es[i].date;if(!dayStat[dd])dayStat[dd]={done:0,fail:0,plan:0};dayStat[dd][es[i].status]++;
+    var dd=es[i].date;
+    if(!dayStat[dd])dayStat[dd]={done:0,fail:0,plan:0};
+    dayStat[dd][es[i].status]++;
+    var wkk=fmtISO(weekStart(isoToDate(dd)));
+    if(!weekStat[wkk])weekStat[wkk]={done:0,fail:0,plan:0};
+    weekStat[wkk][es[i].status]++;
   }
+  var st=colState('task');
   var html='',lastWeek='',lastDate='';
   for(i=0;i<es.length;i++){
     var e=es[i];
     if(taskFilter&&e.date!=taskFilter)continue;
     var d=isoToDate(e.date),wk=fmtISO(weekStart(d));
     if(wk!=lastWeek){
-      lastWeek=wk;
+      lastWeek=wk;lastDate='';
       var ws=weekStart(d),we=new Date(ws);we.setDate(ws.getDate()+6);
-      html+='<tr class="weeksep"><td colspan="6">Неделя: '+fmtDateDW(fmtISO(ws))+' — '+fmtDateDW(fmtISO(we))+'</td></tr>';
+      var wc=weekStat[wk],wCol=!!st.weeks[wk];
+      html+='<tr class="weeksep" onclick="toggleWeek(\'task\',\''+wk+'\')"><td colspan="6"><span class="arr">'+(wCol?'▸':'▾')+'</span>Неделя: '+fmtDateDW(fmtISO(ws))+' — '+fmtDateDW(fmtISO(we))
+        +' <span class="hcounts"><span class="gr">✅ '+wc.done+'</span> · <span class="rd">❌ '+wc.fail+'</span> · <span style="color:#E5C97E">⏳ '+wc.plan+'</span></span></td></tr>';
     }
+    if(st.weeks[wk])continue;
     if(e.date!=lastDate){
       lastDate=e.date;
-      var ds=dayStat[e.date];
-      html+='<tr class="daysep"><td colspan="6">◆ '+fmtDateDW(e.date)
-        +' · <span class="gr">✅ '+ds.done+'</span> · <span class="rd">❌ '+ds.fail+'</span> · <span style="color:#E5C97E">⏳ '+ds.plan+'</span></td></tr>';
+      var ds=dayStat[e.date],dCol=!!st.days[e.date];
+      html+='<tr class="daysep" onclick="toggleDay(\'task\',\''+e.date+'\')"><td colspan="6"><span class="arr">'+(dCol?'▸':'▾')+'</span>'+fmtDateDW(e.date)
+        +' <span class="hcounts"><span class="gr">✅ '+ds.done+'</span> · <span class="rd">❌ '+ds.fail+'</span> · <span style="color:#E5C97E">⏳ '+ds.plan+'</span></span></td></tr>';
     }
+    if(st.days[e.date])continue;
     var sc='st-'+e.status,ovd=(e.status=='plan'&&d<tm);
-    var st=(streaks[e.name]&&streaks[e.name]>=1)?' <span class="streak">🔥'+streaks[e.name]+'</span>':'';
+    var stn=(streaks[e.name]&&streaks[e.name]>=1)?' <span class="streak">🔥'+streaks[e.name]+'</span>':'';
     html+='<tr eid="'+e.id+'" onclick="rowClick(this,event)" ondblclick="editCommentRow(this,\'task\')">'
       +'<td'+(ovd?' class="ovd"':'')+'>'+(ovd?'⚠ ':'')+fmtDateDW(e.date)+'</td>'
-      +'<td>'+esc(e.name)+st+'</td><td>'+esc(e.param)+'</td>'
+      +'<td>'+esc(e.name)+stn+'</td><td>'+esc(e.param)+'</td>'
       +'<td>'+e.xp+'</td><td class="'+sc+'">'+STATUS_RU[e.status]+'</td><td>'+esc(e.note||'')+'</td></tr>';
   }
   $('taskBody').innerHTML=html||'<tr><td colspan="6" style="color:#9C8A5A;font-style:italic">Пока пусто — добавьте первую задачу!</td></tr>';
@@ -722,15 +833,14 @@ function openAddTask(){
   var opts='',i;
   for(i=0;i<DATA.tasks.length;i++){opts+='<option value="'+DATA.tasks[i].id+'">'+esc(DATA.tasks[i].name)+'</option>';}
   showModal('<h3 class="g" style="color:#E9C968">➕ Новая задача</h3>'
-   +'<div class="fld"><label>Даты — одна или несколько (через запятую; диапазон через дефис, напр. 02.11.2026-08.11.2026):</label>'
-   +'<textarea id="m_dates" rows="2">'+defaultDateStr()+'</textarea></div>'
+   +dateFieldsHTML()
    +'<div class="fld"><label>Задача из справочника:</label><select id="m_task">'+opts+'</select></div>'
    +'<div class="fld"><label>Комментарий:</label><input id="m_note"></div>'
    +'<div class="acts"><button class="btn" onclick="closeModal()">Отмена</button> <button class="btn pr" onclick="doAddTask()">Добавить</button></div>');
 }
 function doAddTask(){
-  var pr=parseDatesMulti($('m_dates').value);
-  if(pr.bad.length){alert('Не удалось распознать: '+pr.bad.join(', ')+'\nФормат: дд.мм.гггг; диапазоны: 02.11.2026-08.11.2026');return;}
+  var pr=collectDates();
+  if(pr.bad.length){alert('Проверьте даты: '+pr.bad.join(', '));return;}
   if(!pr.dates.length){alert('Укажите хотя бы одну дату.');return;}
   if(pr.dates.length>400){alert('Слишком много дат (больше 400).');return;}
   var tid=parseInt($('m_task').value,10),t=null,i;
@@ -748,27 +858,37 @@ function renderChores(){
   var es=[],i;
   for(i=0;i<DATA.entries.length;i++){if(DATA.entries[i].kind=='chore')es.push(DATA.entries[i]);}
   es.sort(function(a,b){return a.date<b.date?1:-1;});
-  var tm=todayMidnight(),dayStat={};
+  var tm=todayMidnight(),dayStat={},weekStat={};
   for(i=0;i<es.length;i++){
     if(choreFilter&&es[i].date!=choreFilter)continue;
-    var dd=es[i].date;if(!dayStat[dd])dayStat[dd]={done:0,fail:0,plan:0};dayStat[dd][es[i].status]++;
+    var dd=es[i].date;
+    if(!dayStat[dd])dayStat[dd]={done:0,fail:0,plan:0};
+    dayStat[dd][es[i].status]++;
+    var wkk=fmtISO(weekStart(isoToDate(dd)));
+    if(!weekStat[wkk])weekStat[wkk]={done:0,fail:0,plan:0};
+    weekStat[wkk][es[i].status]++;
   }
+  var st=colState('chore');
   var html='',lastWeek='',lastDate='';
   for(i=0;i<es.length;i++){
     var e=es[i];
     if(choreFilter&&e.date!=choreFilter)continue;
     var d=isoToDate(e.date),wk=fmtISO(weekStart(d));
     if(wk!=lastWeek){
-      lastWeek=wk;
+      lastWeek=wk;lastDate='';
       var ws=weekStart(d),we=new Date(ws);we.setDate(ws.getDate()+6);
-      html+='<tr class="weeksep"><td colspan="5">Неделя: '+fmtDateDW(fmtISO(ws))+' — '+fmtDateDW(fmtISO(we))+'</td></tr>';
+      var wc=weekStat[wk],wCol=!!st.weeks[wk];
+      html+='<tr class="weeksep" onclick="toggleWeek(\'chore\',\''+wk+'\')"><td colspan="5"><span class="arr">'+(wCol?'▸':'▾')+'</span>Неделя: '+fmtDateDW(fmtISO(ws))+' — '+fmtDateDW(fmtISO(we))
+        +' <span class="hcounts"><span class="gr">✅ '+wc.done+'</span> · <span class="rd">❌ '+wc.fail+'</span> · <span style="color:#E5C97E">⏳ '+wc.plan+'</span></span></td></tr>';
     }
+    if(st.weeks[wk])continue;
     if(e.date!=lastDate){
       lastDate=e.date;
-      var ds=dayStat[e.date];
-      html+='<tr class="daysep"><td colspan="5">◆ '+fmtDateDW(e.date)
-        +' · <span class="gr">✅ '+ds.done+'</span> · <span class="rd">❌ '+ds.fail+'</span> · <span style="color:#E5C97E">⏳ '+ds.plan+'</span></td></tr>';
+      var ds=dayStat[e.date],dCol=!!st.days[e.date];
+      html+='<tr class="daysep" onclick="toggleDay(\'chore\',\''+e.date+'\')"><td colspan="5"><span class="arr">'+(dCol?'▸':'▾')+'</span>'+fmtDateDW(e.date)
+        +' <span class="hcounts"><span class="gr">✅ '+ds.done+'</span> · <span class="rd">❌ '+ds.fail+'</span> · <span style="color:#E5C97E">⏳ '+ds.plan+'</span></span></td></tr>';
     }
+    if(st.days[e.date])continue;
     var sc='st-'+e.status,ovd=(e.status=='plan'&&d<tm);
     html+='<tr eid="'+e.id+'" onclick="rowClick(this,event)" ondblclick="editCommentRow(this,\'chore\')">'
       +'<td'+(ovd?' class="ovd"':'')+'>'+(ovd?'⚠ ':'')+fmtDateDW(e.date)+'</td>'
@@ -785,16 +905,15 @@ function applyChoreFilter(){
 }
 function openAddChore(){
   showModal('<h3 class="g" style="color:#E9C968">➕ Новое дело</h3>'
-   +'<div class="fld"><label>Даты — одна или несколько (через запятую; диапазон через дефис):</label>'
-   +'<textarea id="m_dates" rows="2">'+defaultDateStr()+'</textarea></div>'
+   +dateFieldsHTML()
    +'<div class="fld"><label>Дело:</label><input id="m_name"></div>'
    +'<div class="fld"><label>Очки Дисциплины:</label><input id="m_pts" value="'+DATA.settings.chore_points+'" style="width:80px"></div>'
    +'<div class="fld"><label>Комментарий:</label><input id="m_note"></div>'
    +'<div class="acts"><button class="btn" onclick="closeModal()">Отмена</button> <button class="btn pr" onclick="doAddChore()">Добавить</button></div>');
 }
 function doAddChore(){
-  var pr=parseDatesMulti($('m_dates').value);
-  if(pr.bad.length){alert('Не удалось распознать: '+pr.bad.join(', ')+'\nФормат: дд.мм.гггг.');return;}
+  var pr=collectDates();
+  if(pr.bad.length){alert('Проверьте даты: '+pr.bad.join(', '));return;}
   if(!pr.dates.length){alert('Укажите хотя бы одну дату.');return;}
   if(pr.dates.length>400){alert('Слишком много дат (больше 400).');return;}
   var name=trim($('m_name').value);if(!name){alert('Впишите текст дела.');return;}
@@ -1035,7 +1154,9 @@ function doRestoreBackup(){
 // ================= СЛУЖЕБНОЕ =================
 function resetAll(){
   if(!confirm('Начать новую игру? Все записи будут удалены.'))return;
-  DATA=defaultData();repairData();saveData();LAST_LEVELS=snapshotLevels();showTab('hero');
+  DATA=defaultData();repairData();saveData();
+  COLLAPSE=buildDefaultCollapse();fixCollapse();saveCollapse();
+  LAST_LEVELS=snapshotLevels();showTab('hero');
 }
 function init(){
   try{
@@ -1043,6 +1164,11 @@ function init(){
     if(!DATA||typeof DATA!=='object'||!DATA.entries){DATA=defaultData();}
     repairData();
     saveData();
+    var rawC=null;try{rawC=localStorage.getItem('hero_collapse');}catch(e){}
+    if(rawC){try{COLLAPSE=JSON.parse(rawC);}catch(e){COLLAPSE=null;}}
+    else{COLLAPSE=buildDefaultCollapse();}
+    fixCollapse();
+    if(!rawC)saveCollapse();
     LAST_LEVELS=snapshotLevels();
     var v=$('appVersion');if(v)v.innerHTML=APP_VERSION;
     var saved=null;try{saved=localStorage.getItem('hero_tab');}catch(e){}
